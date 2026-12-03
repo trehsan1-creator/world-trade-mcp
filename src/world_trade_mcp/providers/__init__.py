@@ -1,0 +1,1 @@
+"""Official data provider adapters."""
