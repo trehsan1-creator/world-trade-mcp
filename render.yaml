@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: world-trade-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: world-trade-mcp
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: MCP_TRANSPORT
+        value: streamable-http
+      - key: MCP_AUTH_TOKEN
+        generateValue: true
+      - key: UN_COMTRADE_API_KEY
+        sync: false
+      - key: WTO_API_KEY
+        sync: false
