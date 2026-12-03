@@ -7,7 +7,7 @@ import os
 from typing import Any
 
 from mcp.server.fastmcp import FastMCP
-import uvicorn
+from uvicorn import run as uvicorn_run
 
 from world_trade_mcp.config import settings
 from world_trade_mcp.http import ProviderError
@@ -43,7 +43,11 @@ async def list_data_sources() -> dict[str, Any]:
                     "free API key enables the standard data API."
                 ),
                 "configured": True,
-                "access_mode": "registered_api" if settings.un_comtrade_api_key else "anonymous_preview",
+                "access_mode": (
+                    "registered_api"
+                    if settings.un_comtrade_api_key
+                    else "anonymous_preview"
+                ),
                 "documentation": "https://comtrade.un.org/en/api-docs",
             },
             {
@@ -65,7 +69,9 @@ async def list_data_sources() -> dict[str, Any]:
                 "coverage": "Trade, GDP and development indicators by country and year.",
                 "authentication": "No API key required.",
                 "configured": True,
-                "documentation": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
+                "documentation": (
+                    "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392"
+                ),
             },
             {
                 "id": "eurostat",
@@ -129,7 +135,7 @@ async def get_un_comtrade_trade_data(
     classification_code: str = "HS",
     max_records: int = 500,
 ) -> dict[str, Any]:
-    """Get UN Comtrade trade records. flow_code: X exports, M imports; partner 0 means World."""
+    """Get UN Comtrade records; X means exports, M imports, partner 0 means World."""
     return await comtrade.get_trade_data(
         reporter_code=reporter_code,
         period=period,
@@ -253,7 +259,7 @@ def main() -> None:
             protected_app = BearerTokenAndHealthMiddleware(app, token)
             port = int(os.getenv("PORT", "10000"))
             logger.info("Starting authenticated Streamable HTTP MCP server on port %s", port)
-            uvicorn.run(
+            uvicorn_run(
                 protected_app,
                 host="0.0.0.0",
                 port=port,
