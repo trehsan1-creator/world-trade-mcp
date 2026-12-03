@@ -87,10 +87,19 @@ async def get_trade_data(
         "records": rows,
         "notes": [
             "Anonymous preview is limited to 500 records per request.",
-            "A registered free API key enables the standard data API; daily quotas and fair-use limits apply.",
-            "Values and quantities should be interpreted using the original Comtrade fields and classification.",
+            (
+                "A registered free API key enables the standard data API; "
+                "daily quotas and fair-use limits apply."
+            ),
+            (
+                "Values and quantities should be interpreted using the original "
+                "Comtrade fields and classification."
+            ),
         ] if not has_key else [
-            "Registered API access is being used. Account quotas and fair-use limits still apply.",
+            (
+                "Registered API access is being used. Account quotas and "
+                "fair-use limits still apply."
+            ),
             "Values and quantities should be interpreted using the original Comtrade fields and classification.",
         ],
         "documentation": "https://comtrade.un.org/en/api-docs",
