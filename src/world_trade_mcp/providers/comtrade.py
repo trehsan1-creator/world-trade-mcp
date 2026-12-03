@@ -100,7 +100,10 @@ async def get_trade_data(
                 "Registered API access is being used. Account quotas and "
                 "fair-use limits still apply."
             ),
-            "Values and quantities should be interpreted using the original Comtrade fields and classification.",
+            (
+                "Values and quantities should be interpreted using the original "
+                "Comtrade fields and classification."
+            ),
         ],
         "documentation": "https://comtrade.un.org/en/api-docs",
     }
