@@ -3,16 +3,24 @@
 from __future__ import annotations
 
 import logging
+import os
 from typing import Any
 
 from mcp.server.fastmcp import FastMCP
+import uvicorn
 
 from world_trade_mcp.config import settings
 from world_trade_mcp.http import ProviderError
 from world_trade_mcp.providers import comtrade, eurostat, wits, world_bank, wto
 
 logger = logging.getLogger(__name__)
-mcp = FastMCP("World Trade MCP")
+mcp = FastMCP(
+    "World Trade MCP",
+    host="0.0.0.0",
+    port=int(os.getenv("PORT", "10000")),
+    stateless_http=True,
+    json_response=True,
+)
 
 
 @mcp.tool()
@@ -224,8 +232,38 @@ def main() -> None:
         level=getattr(logging, settings.log_level, logging.INFO),
         format="%(levelname)s %(name)s: %(message)s",
     )
+    transport = os.getenv("MCP_TRANSPORT", "stdio").strip().lower()
+
     try:
-        mcp.run()
+        if transport == "stdio":
+            mcp.run()
+            return
+
+        if transport == "streamable-http":
+            from world_trade_mcp.hosting import BearerTokenAndHealthMiddleware
+
+            token = os.getenv("MCP_AUTH_TOKEN", "").strip()
+            if len(token) < 32:
+                raise RuntimeError(
+                    "MCP_AUTH_TOKEN must be configured with at least 32 characters "
+                    "when MCP_TRANSPORT=streamable-http."
+                )
+
+            app = mcp.streamable_http_app()
+            protected_app = BearerTokenAndHealthMiddleware(app, token)
+            port = int(os.getenv("PORT", "10000"))
+            logger.info("Starting authenticated Streamable HTTP MCP server on port %s", port)
+            uvicorn.run(
+                protected_app,
+                host="0.0.0.0",
+                port=port,
+                log_level=settings.log_level.lower(),
+                proxy_headers=True,
+                forwarded_allow_ips="*",
+            )
+            return
+
+        raise RuntimeError("MCP_TRANSPORT must be either stdio or streamable-http.")
     except ProviderError as exc:
         logger.error("%s", exc)
         raise
