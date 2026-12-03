@@ -9,7 +9,7 @@ from mcp.server.fastmcp import FastMCP
 
 from world_trade_mcp.config import settings
 from world_trade_mcp.http import ProviderError
-from world_trade_mcp.providers import comtrade, eurostat, world_bank, wto
+from world_trade_mcp.providers import comtrade, eurostat, wits, world_bank, wto
 
 logger = logging.getLogger(__name__)
 mcp = FastMCP("World Trade MCP")
@@ -74,12 +74,13 @@ async def list_data_sources() -> dict[str, Any]:
             {
                 "id": "wits_unctad_trains",
                 "name": "World Integrated Trade Solution (WITS) / UNCTAD TRAINS",
-                "status": "planned",
+                "status": "ready",
                 "coverage": (
-                    "Tariff and trade-policy data; adapter pending "
-                    "endpoint-level validation."
+                    "Trade indicators, aggregate tariff statistics, and "
+                    "UNCTAD TRAINS MFN/preferential tariffs."
                 ),
-                "authentication": "To be confirmed per endpoint and dataset.",
+                "authentication": "No API key is documented for the public REST endpoints.",
+                "configured": True,
                 "documentation": "https://wits.worldbank.org/witsapiintro.aspx",
             },
             {
@@ -152,6 +153,44 @@ async def get_wto_timeseries(
         reporter_code=reporter_code,
         periods=periods,
         partner_code=partner_code,
+    )
+
+
+@mcp.tool()
+async def get_wits_trade_stats(
+    dataset: str,
+    reporter_code: str,
+    year: str,
+    partner_code: str,
+    product_code: str,
+    indicator_code: str,
+) -> dict[str, Any]:
+    """Get WITS Trade Stats trade/tariff indicators; dataset is tradestats-trade or tradestats-tariff."""
+    return await wits.get_trade_stats(
+        dataset=dataset,
+        reporter_code=reporter_code,
+        year=year,
+        partner_code=partner_code,
+        product_code=product_code,
+        indicator_code=indicator_code,
+    )
+
+
+@mcp.tool()
+async def get_wits_unctad_tariffs(
+    reporter_code: str,
+    partner_code: str,
+    product_code: str,
+    year: str,
+    data_type: str = "reported",
+) -> dict[str, Any]:
+    """Get UNCTAD TRAINS HS6 tariff rates via WITS; data_type is reported or aveestimated."""
+    return await wits.get_unctad_tariffs(
+        reporter_code=reporter_code,
+        partner_code=partner_code,
+        product_code=product_code,
+        year=year,
+        data_type=data_type,
     )
 
 
