@@ -34,7 +34,13 @@ async def get_dataset(
         "data": payload,
         "documentation": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access",
         "notes": [
-            "Eurostat returns JSON-stat data; dimension labels and category indexes are part of the response.",
-            "Use the dataset metadata to verify dimension names and allowed codes before building complex filters.",
+            (
+                "Eurostat returns JSON-stat data; dimension labels and category "
+                "indexes are part of the response."
+            ),
+            (
+                "Use the dataset metadata to verify dimension names and allowed "
+                "codes before building complex filters."
+            ),
         ],
     }
