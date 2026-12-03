@@ -33,10 +33,8 @@ async def get_trade_data(
 ) -> dict[str, Any]:
     """Fetch merchandise trade data, using preview or registered API as configured."""
     _validate_period(period, frequency)
-    if flow_code not in {"X", "M", " re-export", " re-import"}:
-        # Keep the supported public interface intentionally narrow.
-        if flow_code not in {"X", "M"}:
-            raise ValueError("flow_code must be X (exports) or M (imports).")
+    if flow_code not in {"X", "M"}:
+        raise ValueError("flow_code must be X (exports) or M (imports).")
     if reporter_code < 0 or partner_code < 0:
         raise ValueError("Country codes must be non-negative integers.")
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,12}", classification_code):
