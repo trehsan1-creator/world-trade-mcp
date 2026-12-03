@@ -14,8 +14,12 @@ BASE_URL = "https://comtradeapi.un.org"
 def _validate_period(period: str, frequency: str) -> None:
     if frequency == "A" and not re.fullmatch(r"\d{4}", period):
         raise ValueError("Annual period must be YYYY, for example 2024.")
-    if frequency == "M" and not re.fullmatch(r"\d{6}", period):
-        raise ValueError("Monthly period must be YYYYMM, for example 202401.")
+    if frequency == "M":
+        if not re.fullmatch(r"\d{6}", period):
+            raise ValueError("Monthly period must be YYYYMM, for example 202401.")
+        month = int(period[4:6])
+        if month < 1 or month > 12:
+            raise ValueError("Monthly period must contain a valid month from 01 to 12.")
     if frequency not in {"A", "M"}:
         raise ValueError("frequency must be A (annual) or M (monthly).")
 
