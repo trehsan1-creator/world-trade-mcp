@@ -26,8 +26,14 @@ async def list_data_sources() -> dict[str, Any]:
                 "id": "un_comtrade",
                 "name": "UN Comtrade",
                 "status": "ready",
-                "coverage": "Global merchandise trade; annual and monthly; reporter, partner and HS product dimensions.",
-                "authentication": "Optional. Anonymous preview works without a key; a registered free API key enables the standard data API.",
+                "coverage": (
+                    "Global merchandise trade; annual and monthly; reporter, "
+                    "partner and HS product dimensions."
+                ),
+                "authentication": (
+                    "Optional. Anonymous preview works without a key; a registered "
+                    "free API key enables the standard data API."
+                ),
                 "configured": True,
                 "access_mode": "registered_api" if settings.un_comtrade_api_key else "anonymous_preview",
                 "documentation": "https://comtrade.un.org/en/api-docs",
@@ -36,7 +42,10 @@ async def list_data_sources() -> dict[str, Any]:
                 "id": "wto",
                 "name": "World Trade Organization Timeseries",
                 "status": "ready",
-                "coverage": "Merchandise trade, trade in services, tariffs, market access and related indicators.",
+                "coverage": (
+                    "Merchandise trade, trade in services, tariffs, market "
+                    "access and related indicators."
+                ),
                 "authentication": "Free developer API key required.",
                 "configured": bool(settings.wto_api_key),
                 "documentation": "https://apiportal.wto.org/",
@@ -54,7 +63,10 @@ async def list_data_sources() -> dict[str, Any]:
                 "id": "eurostat",
                 "name": "Eurostat",
                 "status": "ready",
-                "coverage": "EU trade in goods and services and other European statistical datasets.",
+                "coverage": (
+                    "EU trade in goods and services and other European "
+                    "statistical datasets."
+                ),
                 "authentication": "No API key required.",
                 "configured": True,
                 "documentation": "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access",
@@ -63,7 +75,10 @@ async def list_data_sources() -> dict[str, Any]:
                 "id": "wits_unctad_trains",
                 "name": "World Integrated Trade Solution (WITS) / UNCTAD TRAINS",
                 "status": "planned",
-                "coverage": "Tariff and trade-policy data; adapter pending endpoint-level validation.",
+                "coverage": (
+                    "Tariff and trade-policy data; adapter pending "
+                    "endpoint-level validation."
+                ),
                 "authentication": "To be confirmed per endpoint and dataset.",
                 "documentation": "https://wits.worldbank.org/witsapiintro.aspx",
             },
@@ -71,10 +86,19 @@ async def list_data_sources() -> dict[str, Any]:
                 "id": "itc_trade_map",
                 "name": "ITC Trade Map",
                 "status": "access_review_required",
-                "coverage": "Trade indicators, time series, product and partner breakdowns, and company directory.",
-                "authentication": "ITC states that its secure API is available only in specific circumstances; a normal website account does not guarantee API access.",
+                "coverage": (
+                    "Trade indicators, time series, product and partner "
+                    "breakdowns, and company directory."
+                ),
+                "authentication": (
+                    "ITC states that its secure API is available only in specific "
+                    "circumstances; a normal website account does not guarantee API access."
+                ),
                 "documentation": "https://www.trademap.org/stFAQ.aspx",
-                "policy": "No website scraping or access-control bypass. Add only through an authorized API or user-provided export.",
+                "policy": (
+                    "No website scraping or access-control bypass. Add only "
+                    "through an authorized API or user-provided export."
+                ),
             },
         ],
         "security": {
