@@ -20,14 +20,20 @@ async def get_indicator(
 ) -> dict[str, Any]:
     """Fetch a World Bank indicator for one or more country codes."""
     if not re.fullmatch(r"[A-Za-z0-9;_-]{2,100}", country_code):
-        raise ValueError("country_code must be an ISO3 code, 'all', or a semicolon-separated list.")
+        raise ValueError(
+            "country_code must be an ISO3 code, 'all', "
+            "or a semicolon-separated list."
+        )
     if not re.fullmatch(r"[A-Za-z0-9._-]{2,80}", indicator_code):
         raise ValueError("Invalid World Bank indicator code.")
     if date_range and not re.fullmatch(r"\d{4}(:\d{4})?", date_range):
         raise ValueError("date_range must be YYYY or YYYY:YYYY.")
     limit = min(max(int(per_page), 1), 1000)
 
-    url = f"{BASE_URL}/country/{quote(country_code, safe=';')}/indicator/{quote(indicator_code, safe='.')}"
+    url = (
+        f"{BASE_URL}/country/{quote(country_code, safe=';')}"
+        f"/indicator/{quote(indicator_code, safe='.')}"
+    )
     params: dict[str, Any] = {"format": "json", "per_page": limit}
     if date_range:
         params["date"] = date_range
@@ -48,7 +54,13 @@ async def get_indicator(
         "returned_records": len(records) if isinstance(records, list) else 0,
         "documentation": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392",
         "notes": [
-            "World Bank indicator data is not a substitute for detailed customs-level trade records.",
-            "Check the indicator definition, unit, source, and observation date before comparing values.",
+            (
+                "World Bank indicator data is not a substitute for detailed "
+                "customs-level trade records."
+            ),
+            (
+                "Check the indicator definition, unit, source, and observation "
+                "date before comparing values."
+            ),
         ],
     }
