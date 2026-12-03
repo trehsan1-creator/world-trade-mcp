@@ -179,7 +179,7 @@ async def get_wits_trade_stats(
     product_code: str,
     indicator_code: str,
 ) -> dict[str, Any]:
-    """Get WITS Trade Stats trade/tariff indicators; dataset is tradestats-trade or tradestats-tariff."""
+    """Get WITS trade or tariff indicators from the selected dataset."""
     return await wits.get_trade_stats(
         dataset=dataset,
         reporter_code=reporter_code,
